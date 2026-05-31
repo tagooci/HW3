@@ -1,0 +1,28 @@
+@model DatabaseInfo
+
+@{
+    ViewData["Title"] = "Добавить базу данных";
+}
+
+<h1>Добавить базу данных</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <label asp-for="Name">Название БД</label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <label asp-for="ServerId">Сервер</label>
+    <select asp-for="ServerId" asp-items="ViewBag.ServerId"></select>
+    <span asp-validation-for="ServerId"></span>
+
+    <label asp-for="SizeGb">Объем данных, ГБ</label>
+    <input asp-for="SizeGb" />
+    <span asp-validation-for="SizeGb"></span>
+
+    <p>
+        <button type="submit">Сохранить</button>
+        <a class="button secondary" asp-action="Index">Назад</a>
+    </p>
+</form>

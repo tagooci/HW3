@@ -1,0 +1,16 @@
+@model DatabaseInfo
+
+@{
+    ViewData["Title"] = "Удалить базу данных";
+}
+
+<h1>Удалить базу данных</h1>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <p>Вы действительно хотите удалить базу данных <strong>@Model.Name</strong>?</p>
+    <p>Сервер: @Model.Server?.Name</p>
+    <p>Объем: @Model.SizeGb ГБ</p>
+    <button class="danger" type="submit">Удалить</button>
+    <a class="button secondary" asp-action="Index">Назад</a>
+</form>

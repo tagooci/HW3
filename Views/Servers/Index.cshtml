@@ -1,0 +1,34 @@
+@model List<Server>
+
+@{
+    ViewData["Title"] = "Серверы";
+}
+
+<h1>Серверы</h1>
+
+<p>
+    <a class="button" asp-action="Create">Добавить сервер</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (Server server in Model)
+    {
+        <tr>
+            <td>@server.Id</td>
+            <td>@server.Name</td>
+            <td class="actions">
+                <a class="button secondary" asp-action="Edit" asp-route-id="@server.Id">Изменить</a>
+                <a class="button danger" asp-action="Delete" asp-route-id="@server.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

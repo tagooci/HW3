@@ -1,0 +1,21 @@
+@model Server
+
+@{
+    ViewData["Title"] = "Изменить сервер";
+}
+
+<h1>Изменить сервер</h1>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Name">Название сервера</label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <p>
+        <button type="submit">Сохранить</button>
+        <a class="button secondary" asp-action="Index">Назад</a>
+    </p>
+</form>

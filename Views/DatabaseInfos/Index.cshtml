@@ -1,0 +1,38 @@
+@model List<DatabaseInfo>
+
+@{
+    ViewData["Title"] = "Базы данных";
+}
+
+<h1>Базы данных</h1>
+
+<p>
+    <a class="button" asp-action="Create">Добавить базу данных</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название БД</th>
+            <th>Сервер</th>
+            <th>Объем, ГБ</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (DatabaseInfo database in Model)
+    {
+        <tr>
+            <td>@database.Id</td>
+            <td>@database.Name</td>
+            <td>@database.Server?.Name</td>
+            <td>@database.SizeGb</td>
+            <td class="actions">
+                <a class="button secondary" asp-action="Edit" asp-route-id="@database.Id">Изменить</a>
+                <a class="button danger" asp-action="Delete" asp-route-id="@database.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

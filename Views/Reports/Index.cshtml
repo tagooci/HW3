@@ -1,0 +1,66 @@
+@model ReportViewModel
+
+@{
+    ViewData["Title"] = "Отчет";
+}
+
+<h1>Отчет</h1>
+
+<h2>1. Полный список баз данных</h2>
+<table>
+    <thead>
+        <tr>
+            <th>База данных</th>
+            <th>Сервер</th>
+            <th>Объем, ГБ</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (DatabaseReportRow row in Model.Databases)
+    {
+        <tr>
+            <td>@row.DatabaseName</td>
+            <td>@row.ServerName</td>
+            <td>@row.SizeGb</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>2. Количество баз данных на каждом сервере</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Сервер</th>
+            <th>Количество</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (CountReportRow row in Model.Counts)
+    {
+        <tr>
+            <td>@row.ServerName</td>
+            <td>@row.Count</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>3. Средний объем БД на каждом сервере</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Сервер</th>
+            <th>Средний объем, ГБ</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (AverageReportRow row in Model.Averages)
+    {
+        <tr>
+            <td>@row.ServerName</td>
+            <td>@row.AverageSizeGb.ToString("F1")</td>
+        </tr>
+    }
+    </tbody>
+</table>
